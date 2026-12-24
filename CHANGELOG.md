@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.4.0
+
+- Add `singapore_plan_relocation`: compare towns for a move to Singapore by recent HDB rents, share of income, distance and starting MRT fare to a workplace, and school counts, with typical resident income, household spending, and utility tariffs.
+- Add the `move-to-singapore` prompt.
+- Check the fields of the additional official datasets in `check:schema`.
+
 ## 0.3.1
 
 - Apply one deadline to a whole tool call, including every request, wait, export poll, and CSV parse. It defaults to 120 seconds, can be set with `MCP_SG_OPERATION_TIMEOUT_MS`, and returns the new `OPERATION_TIMEOUT` error without partial results (#55).

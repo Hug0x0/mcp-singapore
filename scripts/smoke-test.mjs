@@ -32,6 +32,7 @@ try{
  await check('singapore_search_acra',{partition:'A',name:'ACRA',limit:1});
  const id='d_0b2c034da121ef8efc71949af1694b4d';await check('singapore_download_dataset',{dataset_id:id,action:'initiate'},d=>assert.equal(d.state,'initiated'));await check('singapore_download_dataset',{dataset_id:id,action:'poll'},d=>assert.ok(['pending','ready'].includes(d.state)));
  for(const category of ['carparks','hawker_centres','preschools','parks','sport_facilities'])await check('singapore_find_nearby_facilities',{category,latitude:1.3,longitude:103.8,limit:2},d=>assert.equal(d.complete_export,true));
+ await check('singapore_plan_relocation',{work_station:'Raffles Place',school_level:'primary',limit:27},d=>assert.ok(d.towns.length>20&&d.towns.every(t=>t.reference_station===null||t.straight_line_km!==null)&&d.resident_income&&d.household_spending&&d.utilities.electricity&&d.utilities.water));
  await check('singapore_compare_hdb_prices',{towns:['ANG MO KIO','BEDOK'],flat_type:'4 ROOM',from_month:'2026-09',to_month:'2026-10'},d=>assert.ok(d.complete&&d.rows_scanned>100000));
  }
  await check('singapore_get_bus_arrivals',{bus_stop_code:'01012'},()=>{},'LTA_ACCOUNT_KEY');await check('singapore_query_lta',{dataset:'bus_stops',bus_stop_code:'01012',limit:2},()=>{},'LTA_ACCOUNT_KEY');

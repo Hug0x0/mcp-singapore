@@ -18,7 +18,7 @@ test('MCP discovery, resources, prompts, offline calls and invalid arguments', a
     assert.equal(invalid.isError,true);
     assert.equal((await client.listResources()).resources.length,4);
     const coverage = await client.readResource({ uri:'singapore://coverage' }); assert.ok(coverage.contents.length);
-    const prompts = await client.listPrompts(); assert.equal(prompts.prompts.length,1);
+    const prompts = await client.listPrompts(); assert.deepEqual(prompts.prompts.map(p=>p.name),['research-singapore','move-to-singapore']);
     const prompt = await client.getPrompt({ name:'research-singapore', arguments:{question:'GDP'} }); assert.ok(prompt.messages.length);
     const savedToken = process.env.ONEMAP_TOKEN; delete process.env.ONEMAP_TOKEN;
     try {

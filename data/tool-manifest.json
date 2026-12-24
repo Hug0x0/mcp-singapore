@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "tools": [
     {
       "name": "singapore_lookup_dataset",
@@ -3399,6 +3399,96 @@
         "required": [
           "period"
         ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "singapore_plan_relocation",
+      "description": "Compare Singapore towns for someone moving there, in one call: recent HDB whole-flat rents by town, share of income, straight-line distance and lowest standard MRT fare to a workplace, school counts, typical resident income, household spending and utility tariffs. Uses official data only. Covers HDB flats, not condominiums or room rentals, and does not decide visa, HDB rental or school eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flat_type": {
+            "default": "4-ROOM",
+            "description": "HDB flat type; a 4-ROOM flat has three bedrooms and a living room",
+            "type": "string",
+            "enum": [
+              "1-ROOM",
+              "2-ROOM",
+              "3-ROOM",
+              "4-ROOM",
+              "5-ROOM",
+              "EXECUTIVE"
+            ]
+          },
+          "gross_monthly_income_sgd": {
+            "description": "Gross monthly household income, to compute the rent share",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000
+          },
+          "max_rent_sgd": {
+            "description": "Adds the share of recent rentals at or below this rent; does not remove towns",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "work_station": {
+            "description": "MRT or LRT station nearest to work, such as \"Raffles Place\"",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "trips_per_month": {
+            "default": 44,
+            "description": "One-way MRT trips used for the monthly fare",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "school_level": {
+            "description": "Counts MOE schools of this level; international schools are not in the data",
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "junior_college"
+            ]
+          },
+          "towns": {
+            "description": "HDB towns to compare; all towns by default",
+            "minItems": 1,
+            "maxItems": 27,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "sort_by": {
+            "default": "rent",
+            "type": "string",
+            "enum": [
+              "rent",
+              "distance",
+              "schools"
+            ]
+          },
+          "months": {
+            "default": 3,
+            "description": "Complete recent months of rental approvals",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 27
+          }
+        },
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
     }

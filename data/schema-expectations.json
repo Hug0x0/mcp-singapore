@@ -548,5 +548,22 @@
   ],
   "d_61eac3cdb086814af485dcc682b75ae9": [
     "DataSeries"
+  ],
+  "d_9cd9c40f22a4e45cac8f8b9d895fd5ce": [
+    "year",
+    "median_income_incl_emp_cpf",
+    "median_income_excl_emp_cpf"
+  ],
+  "d_7a24e1f85969c45ad68a89f7acf4e7a8": [
+    "DataSeries"
+  ],
+  "d_f979ebe9adca8ac412a60d3f59b40f98": [
+    "DataSeries"
+  ],
+  "d_2ca29f673b89e0cfddbb7c74516fa4d3": [
+    "fare_type",
+    "applicable_time",
+    "distance",
+    "fare_per_ride"
   ]
 }

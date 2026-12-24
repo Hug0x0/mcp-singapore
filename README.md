@@ -3,7 +3,7 @@
 A TypeScript MCP server for Singapore public data: specialized tools, catalog discovery, official statistics, real-time feeds, and controlled dataset exports. Uses the `stdio` transport and requires Node.js 22.12 or later.
 
 <!-- coverage-summary:start -->
-**72 tools · 29 specialized datasets · 4664 datasets · 74 agencies.** Snapshot: 2026-10-21.
+**73 tools · 29 specialized datasets · 4664 datasets · 74 agencies.** Snapshot: 2026-10-21.
 <!-- coverage-summary:end -->
 
 The bundled index contains dataset metadata, not a copy of every observation. Records are retrieved on demand. Coverage dates, update frequency, formats, and definitions vary by provider. See [COVERAGE.md](COVERAGE.md) for the generated inventory.
@@ -87,6 +87,10 @@ Set variables in the MCP client's `env` configuration or in the server process e
 
 Request credentials from [data.gov.sg](https://guide.data.gov.sg/developer-guide/api-overview/how-to-request-an-api-key), [LTA DataMall](https://datamall.lta.gov.sg/), and [OneMap](https://www.onemap.gov.sg/apidocs/). Configure only the services you use. Renew expired OneMap tokens with the provider.
 
+## Moving to Singapore
+
+Ask in plain words, or use the `move-to-singapore` prompt: "I earn SGD 9,000 a month, work near Raffles Place and have a child in primary school. Where should I live?" `singapore_plan_relocation` compares recent HDB rents, distance and fares to work, and schools by town. See the [method and limits](docs/relocation.md).
+
 ## Research workflow
 
 1. Use `singapore_find_relevant_tools` to route an English question to relevant tools.
@@ -157,7 +161,8 @@ Catalog refresh validates complete pagination, dataset integrity, and required f
 - [Maintenance](docs/maintenance.md)
 - [Release process](docs/release.md)
 - [Implementation record](docs/issue-implementation.md)
-- [Follow-up improvement backlog](docs/follow-up-backlog.md)
+- [Relocation assistant](docs/relocation.md)
+- [Follow-up improvement ideas](docs/follow-up-backlog.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
