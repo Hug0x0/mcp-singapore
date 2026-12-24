@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Hug0x0/mcp-singapore",
+  "title": "Singapore Public Data",
+  "description": "Singapore public data: weather, housing, transport, statistics and relocation planning.",
+  "repository": {
+    "url": "https://github.com/Hug0x0/mcp-singapore",
+    "source": "github"
+  },
+  "version": "0.4.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-singapore",
+      "version": "0.4.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DATA_GOV_SG_API_KEY",
+          "description": "Optional data.gov.sg API key",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "LTA_ACCOUNT_KEY",
+          "description": "LTA DataMall key, needed only for bus arrivals and other LTA tools",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "ONEMAP_TOKEN",
+          "description": "OneMap token, needed only for address search and reverse geocoding",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

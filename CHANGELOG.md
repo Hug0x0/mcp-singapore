@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.4.1
+
+- Add the metadata needed to list the server in the official MCP Registry: `mcpName` and `server.json`.
+- Document installation with npx and add a weather example.
+
 ## 0.4.0
 
 - Add `singapore_plan_relocation`: compare towns for a move to Singapore by recent HDB rents, share of income, distance and starting MRT fare to a workplace, and school counts, with typical resident income, household spending, and utility tariffs.

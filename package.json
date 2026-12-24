@@ -1,6 +1,7 @@
 {
   "name": "mcp-singapore",
-  "version": "0.4.0",
+  "version": "0.4.1",
+  "mcpName": "io.github.Hug0x0/mcp-singapore",
   "description": "Singapore public data MCP: data.gov.sg catalog, HDB, weather, transport, SingStat, OneMap and World Bank.",
   "type": "module",
   "main": "dist/index.js",
@@ -18,7 +19,8 @@
     "COVERAGE.md",
     "scripts",
     "CHANGELOG.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc",

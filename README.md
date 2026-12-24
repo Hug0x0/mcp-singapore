@@ -8,6 +8,36 @@ A TypeScript MCP server for Singapore public data: specialized tools, catalog di
 
 The bundled index contains dataset metadata, not a copy of every observation. Records are retrieved on demand. Coverage dates, update frequency, formats, and definitions vary by provider. See [COVERAGE.md](COVERAGE.md) for the generated inventory.
 
+## Quick start
+
+Requires Node.js. No API key is needed for most tools.
+
+```bash
+claude mcp add singapore -- npx -y mcp-singapore
+```
+
+Other MCP clients:
+
+```json
+{"mcpServers":{"singapore":{"command":"npx","args":["-y","mcp-singapore"]}}}
+```
+
+### Example: weather
+
+Ask: "I am visiting Singapore today. What is the weather like, and when is it best to be outside?"
+
+The model combines `singapore_get_forecast_24h`, `singapore_get_air_temperature`, `singapore_get_psi`, and `singapore_get_forecast_4day`. With the data of 24 December 2026 at 10:18 Singapore time, an answer can be:
+
+> **Go out this morning and plan for shelter in the afternoon.** It is 28 to 31 °C across the island. Air quality is good, with a 24-hour PSI of 29 to 36.
+>
+> | Today | Central, south, west | North, east |
+> |---|---|---|
+> | 6 am to midday | Partly cloudy | Partly cloudy |
+> | Midday to 6 pm | **Thundery showers** | Cloudy |
+> | Evening and night | Partly cloudy | Partly cloudy |
+
+More questions to try: "Will it rain in Bedok in the next two hours?", "What is the UV index now?", "Where is it raining in Singapore?"
+
 ## Data coverage
 
 | Domain | Available data |
