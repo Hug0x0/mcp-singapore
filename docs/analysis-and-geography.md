@@ -1,8 +1,10 @@
 # HDB analysis and nearby facilities
 
-`singapore_compare_hdb_prices` accepts one to five `towns`, `from_month`, `to_month`, and optional `flat_type`. It downloads the complete official CSV export and streams all records through the parser. Groups remain separate by town and flat type. Medians and quartiles use linear interpolation. Price per square metre includes only transactions with a known positive area. Results include exclusions and scanned-row counts; interrupted collection does not produce a claimed complete estimate.
+`singapore_compare_hdb_prices` accepts one to five `towns`, `from_month`, `to_month`, and optional `flat_type`. Set `group_by` to `year` for a price history. It downloads the complete official CSV exports and streams all records through the parser. Groups remain separate by town and flat type. Medians and quartiles use linear interpolation. Price per square metre includes only transactions with a known positive area. Results include exclusions and scanned-row counts; interrupted collection does not produce a claimed complete estimate.
 
 Example: `{"towns":["ANG MO KIO","BEDOK"],"flat_type":"4 ROOM","from_month":"2026-09","to_month":"2026-10"}`.
+
+HDB resale records come from five official files whose month ranges do not overlap: 1990-01 to 1999-12, 2000-01 to 2012-02, 2012-03 to 2014-12, 2015-01 to 2016-12, and 2017-01 onwards. The tool reads only the files needed for the interval and lists them in `metadata.sources`. Months before 2012-03 use the approval date and later months the registration date. The spellings MULTI GENERATION and MULTI-GENERATION are treated as one flat type. A history since 1990 reads all five files and can take about a minute; if the client times out, files already downloaded stay cached for up to five minutes, within the cache size limit. `singapore_query_hdb_resale_history` returns individual transactions from 1990 to 2016.
 
 Amounts use SGD without inflation or quality adjustment. Descriptive differences are not causal neighborhood effects or property valuations. Empty values, missing markers, dashes, and invalid numbers are never converted to zero.
 

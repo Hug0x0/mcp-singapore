@@ -12,7 +12,7 @@ test('catalog and curated IDs are unique, valid and traceable', () => {
   assert.ok(snapshot.datasets.length > 4000);
   assert.equal(new Set(snapshot.datasets.map(d => d.dataset_id)).size, snapshot.datasets.length);
   for (const dataset of snapshot.datasets) assert.ok(datasetId.safeParse(dataset.dataset_id).success);
-  for (const dataset of curated) { assert.ok(snapshot.datasets.some(d => d.dataset_id === dataset.dataset_id)); assert.equal(dataset.format, 'CSV'); }
+  for (const dataset of curated) { assert.ok(snapshot.datasets.some(d => d.dataset_id === dataset.dataset_id)); assert.ok(['CSV', 'GEOJSON'].includes(dataset.format!)); }
   assert.equal(new Set(curated.map(d => d.key)).size, curated.length);
   assert.ok(Number.isFinite(Date.parse(snapshot.retrieved_at)));
 });

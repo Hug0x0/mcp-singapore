@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.3.0
+
+- Replace ended sources with current ones for hotel statistics, waste and recycling, hawker centres, and private property prices by locality. **The fields returned by the hotel, recycling, and hawker centre tools have changed.**
+- Add tools for COE bidding results, consumer prices, private property price and rental indices, private property transactions, job vacancies by industry, and electricity tariffs.
+- Extend `singapore_compare_hdb_prices` to every month since January 1990, with an optional breakdown by year, and add `singapore_query_hdb_resale_history` for transactions from 1990 to 2016 (#67).
+- Return the newest periods by default from tables with one column per period, with `latest_periods`, `from_period`, and `to_period`.
+- Fix requests with `fields`, which failed because the provider returns empty column descriptions.
+- Warn when the provider ignores a sort order and when a series has ended.
+
 ## 0.2.1
 
 - First version published on npm, as `mcp-singapore` (the source previously used the unpublished name `@hug0x0/mcp-singapore`).

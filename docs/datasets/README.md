@@ -1,6 +1,6 @@
 # Dataset reference library
 
-288 dataset guides across 74 publishing agencies. Catalog snapshot: 2026-10-21T15:17:51.033Z.
+303 dataset guides across 74 publishing agencies. Catalog snapshot: 2026-10-21T15:17:51.033Z.
 
 Each guide links to an official dataset, preserves snapshot coverage and publisher notes, and supplies MCP inspection and export examples. CSV guides also explain bounded record queries; specialized tools are identified when available.
 
@@ -28,7 +28,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 - Health Promotion Board (5)
 - Health Sciences Authority (4)
 - Hotels Licensing Board (1)
-- Housing & Development Board (9)
+- Housing & Development Board (13)
 - Immigration and Checkpoints Authority (4)
 - Info-communications Media Development Authority (4)
 - Inland Revenue Authority of Singapore (4)
@@ -36,7 +36,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 - Intellectual Property Office of Singapore (4)
 - JTC Corporation (4)
 - Judiciary, State Courts (3)
-- Land Transport Authority (4)
+- Land Transport Authority (5)
 - Majlis Ugama Islam Singapura (4)
 - Maritime and Port Authority of Singapore (4)
 - Ministry of Culture, Community and Youth (5)
@@ -47,13 +47,13 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 - Ministry of Health (6)
 - Ministry of Home Affairs (1)
 - Ministry of Law (4)
-- Ministry of Manpower (4)
+- Ministry of Manpower (5)
 - Ministry of Social and Family Development (4)
 - Ministry of Transport (2)
 - Monetary Authority of Singapore (4)
 - Nanyang Polytechnic (4)
 - National Arts Council (1)
-- National Environment Agency (7)
+- National Environment Agency (8)
 - National Heritage Board (2)
 - National Library Board (4)
 - National Parks Board (4)
@@ -72,7 +72,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 - Science Centre Board (1)
 - Singapore Civil Defence Force (4)
 - Singapore Customs (4)
-- Singapore Department of Statistics (10)
+- Singapore Department of Statistics (15)
 - Singapore Examinations and Assessment Board (3)
 - Singapore Land Authority (4)
 - Singapore Police Force (4)
@@ -82,7 +82,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 - Skills and Workforce Development Agency (4)
 - Sport Singapore (5)
 - Temasek Polytechnic (4)
-- Urban Redevelopment Authority (4)
+- Urban Redevelopment Authority (7)
 - Yellow Ribbon Singapore (3)
 
 ## Accounting and Corporate Regulatory Authority
@@ -258,6 +258,10 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [HDB Resident Population by Geographical Distribution](d_0a6c6d71f6fa14e2d27e406f1d018439.md) | CSV | 2018-12-31T08:00:00+08:00 |
 | [Median Rent By Town And Flat Type](d_23000a00c52996c55106084ed0339566.md) | CSV | 2026-06-30T08:00:00+08:00 |
 | [Renting Out of Flats from Jan 2021](d_c9f57187485a850908655db0e8cfe651.md) | CSV | 2026-09-01T08:00:00+08:00 |
+| [Resale Flat Prices (Based on Approval Date), 1990 - 1999](d_ebc5ab87086db484f88045b47411ebc5.md) | CSV | 1999-12-01T08:00:00+08:00 |
+| [Resale Flat Prices (Based on Approval Date), 2000 - Feb 2012](d_43f493c6c50d54243cc1eab0df142d6a.md) | CSV | 2012-02-01T08:00:00+08:00 |
+| [Resale Flat Prices (Based on Registration Date), From Jan 2015 to Dec 2016](d_ea9ed51da2787afaf8e51f827c304208.md) | CSV | 2016-12-01T08:00:00+08:00 |
+| [Resale Flat Prices (Based on Registration Date), From Mar 2012 to Dec 2014](d_2d5ff9ea31397b66239f245f57751537.md) | CSV | 2014-12-01T08:00:00+08:00 |
 | [Resale flat prices based on registration date from Jan-2017 onwards](d_8b84c4ee58e3cfc0ece0d773c8ca6abc.md) | CSV | 2026-10-01T08:00:00+08:00 |
 
 ## Immigration and Checkpoints Authority
@@ -330,6 +334,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [All motorcycles including scooters registered in Singapore. Figures include all road tax e](d_f25d005b5dc4807dceb12a670f6f7ab4.md) | CSV | 2017-12-31T08:00:00+08:00 |
 | [Annual Age Distribution of Bus](d_4a768e13732d4ae89a7b60377bcac4f0.md) | CSV | 2017-12-31T08:00:00+08:00 |
 | [Annual Age Distribution of Cars](d_84a51e9c461863d6251b8a37706e3d0b.md) | CSV | 2017-12-31T08:00:00+08:00 |
+| [COE Bidding Results / Prices](d_69b3380ad7e51aff3a7dcc84eba52b8a.md) | CSV | 2026-10-01T08:00:00+08:00 |
 
 ## Majlis Ugama Islam Singapura
 
@@ -429,6 +434,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [Average Days Of Sick Leave Taken - Industry (Level 2)](d_735578adc09f2d33e8ede963b8d8feb9.md) | CSV | 2023-12-31T23:59:59+08:00 |
 | [Average Days Of Sick Leave Taken - Industry (Level 3)](d_aabbf079b16af63eccf483c18984ac5e.md) | CSV | 2023-12-31T23:59:59+08:00 |
 | [Average Days Of Sick Leave Taken - Topline](d_4e785066861867d8add365d1b2473dbe.md) | CSV | 2023-12-31T23:59:59+08:00 |
+| [Number of Job Vacancy by Industry - Quarterly](d_3f17bbf67d31d4d402caa8755eb74afc.md) | CSV | 2026-06-30T08:00:00+08:00 |
 
 ## Ministry of Social and Family Development
 
@@ -479,6 +485,7 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [2nd Hand Goods Collection Points](d_455844a90d985206b684851d2a8648d6.md) | GEOJSON | Not supplied |
 | [4-day Weather Forecast](d_f131f6e343bf8168e4057a04c4326a0a.md) | API | Not supplied |
 | [Dates of Hawker Centres Closure](d_bda4baa634dd1cc7a6c7cad5f19e2d68.md) | CSV | 2026-12-31T23:59:59+08:00 |
+| [Hawker Centres (GEOJSON)](d_4a086da0a5553be1d89383cd90d07ecd.md) | GEOJSON | Not supplied |
 | [List of Government Markets Hawker Centres](d_68a42f09f350881996d83f9cd73ab02f.md) | CSV | 2016-09-01T08:00:00+08:00 |
 | [Recycling Rate By Waste Type](d_9740df787da2b59a0b5bd76a6c33453d.md) | CSV | 2015-12-31T08:00:00+08:00 |
 
@@ -639,10 +646,15 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [Active Central Provident Fund Members By Age Group (End Of Period), Annual](d_89ccb5af3b538c01f6f2abec73c7de07.md) | CSV | Not supplied |
 | [Air Quality, Annual](d_b733fb074ed97f4d322525467b0fa457.md) | CSV | 2025-12-31T08:00:00+08:00 |
 | [Average Resident Unemployment Rate By Sex, Age And Highest Qualification Attained (HQA), Annual](d_11a640f1e61c1a680efeac8c775cdcb5.md) | CSV | 2025-12-31T08:00:00+08:00 |
+| [Consumer Price Index (CPI), 2024 As Base Year, Monthly](d_bdaff844e3ef89d39fceb962ff8f0791.md) | CSV | 2026-08-01T08:00:00+08:00 |
+| [Electricity Tariff, Monthly](d_61eac3cdb086814af485dcc682b75ae9.md) | CSV | 2026-06-01T08:00:00+08:00 |
 | [Greenhouse Gas Emissions By Sector, Annual](d_1b8dcef6bf32ece26deca60e59d99f71.md) | CSV | 2023-12-31T08:00:00+08:00 |
+| [Hotel Statistics, Monthly](d_8e62605f0c1c948702b6ea0fe45242d3.md) | CSV | 2026-08-01T08:00:00+08:00 |
 | [International Visitor Arrivals By Place Of Residence, Monthly](d_7e7b2ee60c6ffc962f80fef129cf306e.md) | CSV | 2026-01-01T08:00:00+08:00 |
 | [Land Area (As At December), Annual](d_0b2c034da121ef8efc71949af1694b4d.md) | CSV | 2025-12-31T08:00:00+08:00 |
+| [Price Index Of Non-Landed Private Residential Properties By Locality (1st Quarter 2009 = 100), Quarterly](d_cac92aec5effc2d67f529615617c235a.md) | CSV | 2026-06-30T08:00:00+08:00 |
 | [Price Indices Of Non-Landed Private Residential Properties By Locality (1st Quarter 2009 = 100), Quarterly](d_65f5bf43d377db3939d93eb6f744d950.md) | CSV | 2025-09-30T08:00:00+08:00 |
+| [Waste Management And Overall Recycling Rates, Annual](d_daf568968ab40dc81e7b08887a83c8fa.md) | CSV | 2025-12-31T08:00:00+08:00 |
 
 ## Singapore Examinations and Assessment Board
 
@@ -734,6 +746,9 @@ Metadata comes from [the bundled catalog](../../data/catalog.json). Examples req
 | [Amendment to Master Plan 2019 Land Use layer](d_c0e06af6b1a36e6a82223f67c1e17fbd.md) | GEOJSON | Not supplied |
 | [Amendment to Master Plan 2019 Monument Building layer](d_e3e2091dcac52b7c143b67ee53d93ded.md) | GEOJSON | Not supplied |
 | [Amendment to Master Plan 2019 Monument Number layer](d_2c52ac8273c0facfba2be8121d9aee97.md) | GEOJSON | Not supplied |
+| [Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly](d_97f8a2e995022d311c6c68cfda6d034c.md) | CSV | 2026-06-30T08:00:00+08:00 |
+| [Private Residential Property Rental Index , (Base Quarter 2009-Q1 = 100), Quarterly](d_8e4c50283fb7052a391dfb746a05c853.md) | CSV | 2026-06-30T08:00:00+08:00 |
+| [Private Residential Property Transactions in the Whole of Singapore, Quarterly](d_7c69c943d5f0d89d6a9a773d2b51f337.md) | CSV | 2026-06-30T08:00:00+08:00 |
 
 ## Yellow Ribbon Singapore
 
