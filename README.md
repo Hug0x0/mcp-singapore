@@ -55,7 +55,7 @@ Configure a compatible MCP client with an absolute path to the cloned project:
 }
 ```
 
-The package name is `@hug0x0/mcp-singapore`. Publication to npm has not been performed; use the source installation until a published version is explicitly verified.
+The package is published on npm as [`mcp-singapore`](https://www.npmjs.com/package/mcp-singapore). To run it without cloning the repository, use `npx` as the command and `["-y", "mcp-singapore"]` as the arguments in the configuration above.
 
 ## Credentials
 
