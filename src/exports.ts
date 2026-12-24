@@ -1,4 +1,4 @@
-import{setTimeout as delay}from'node:timers/promises';import{http,dataGovHeaders,ApiError,retryDelay,shutdownSignal}from'./http.js';import{requestContext,recordSource}from'./context.js';import{VERSION}from'./version.js';import type{Row}from'./types.js';
+import{setTimeout as delay}from'node:timers/promises';import{http,dataGovHeaders,ApiError,retryDelay,shutdownSignal}from'./http.js';import{requestContext,recordSource,type Provenance}from'./context.js';import{VERSION}from'./version.js';import type{Row}from'./types.js';
 export type ExportState='initiated'|'pending'|'ready'|'failed';
 export function normalizeExport(body:Row,action:'initiate'|'poll'){
  const data=body.data as Row|undefined;if(!data)throw new ApiError('Invalid export envelope',undefined,undefined,'INVALID_RESPONSE');
@@ -18,7 +18,7 @@ export function validateExportUrl(raw:string,id:string):URL{
  const valid=target.hostname==='s3.ap-southeast-1.amazonaws.com'?(path.startsWith(`/table-downloads-ingest.data.gov.sg/${id}/`)||new RegExp('^/blobs\\.data\\.gov\\.sg/'+id+'\\.(geojson|json|csv)$').test(path)):target.hostname==='storage.data.gov.sg'?path.startsWith(`/datasets/${id}/`)||path.startsWith(`/${id}/`):path.startsWith(`/${id}/`);
  if(!valid||path.split('/').some(p=>p==='..'||p==='.'))throw new ApiError('Export URL does not match requested dataset',400,undefined,'INVALID_ARGUMENT');return target;
 }
-const MAX_BYTES=64*1024*1024;const cache=new Map<string,{buffer:Buffer;expires:number;fetched:number}>();const pending=new Map<string,Promise<Buffer>>();
+const MAX_BYTES=64*1024*1024;const cancelled = () => new ApiError('Export cancelled', undefined, undefined, 'CANCELLED');
 const DOWNLOAD_TIMEOUT_MS = 60000;
 const DOWNLOAD_ATTEMPTS = 3;
 const RETRYABLE_STORAGE_STATUSES = new Set([429, 500, 502, 503, 504]);
@@ -106,15 +106,83 @@ export async function readTrustedExport(
   }
 }
 
-export async function datasetBuffer(id:string):Promise<Buffer>{
- const now=Date.now();for(const[k,c]of cache)if(c.expires<=now)cache.delete(k);const saved=cache.get(id);
- if(saved){recordSource({source_url:`https://data.gov.sg/datasets/${id}/view`,fetched_at:new Date(saved.fetched).toISOString(),cache_hit:true,age_seconds:(now-saved.fetched)/1000});return saved.buffer;}
- const existing=pending.get(id);if(existing)return existing;if(pending.size>=2)throw new ApiError('Too many concurrent dataset exports',undefined,undefined,'QUEUE_FULL');
- const operation=(async()=>{
-   await exportDataset(id,'initiate');let ready:string|undefined;
-   for(let i=0;i<3;i++){const result=await exportDataset(id,'poll');if(result.data.state==='failed')throw new ApiError('Dataset export failed',undefined,undefined,'UPSTREAM_ERROR');if(result.data.state==='ready'){ready=result.data.download_url;break;}if(i<2)await delay(1500,undefined,{signal:requestContext.getStore()?.signal});}
-   if(!ready)throw new ApiError('Dataset export is still pending; retry later',undefined,5,'EXPORT_PENDING');
-   const buffer=await readTrustedExport(id,ready);while([...cache.values()].reduce((s,c)=>s+c.buffer.length,0)+buffer.length>MAX_BYTES&&cache.size)cache.delete(cache.keys().next().value!);
-   cache.set(id,{buffer,expires:Date.now()+300000,fetched:Date.now()});recordSource({source_url:`https://data.gov.sg/datasets/${id}/view`,fetched_at:new Date().toISOString(),cache_hit:false,age_seconds:0});return buffer;
- })().finally(()=>pending.delete(id));pending.set(id,operation);return operation;
+interface SharedExport { promise: Promise<Buffer>; controller: AbortController; subscribers: number; sources: Provenance[] }
+
+/**
+ * Shares one download between callers asking for the same dataset. The download has its own context:
+ * a caller that cancels leaves alone, and the download stops only when nobody is waiting for it.
+ */
+export class ExportPool {
+  private cache = new Map<string, { buffer: Buffer; expires: number; fetched: number }>();
+  private pending = new Map<string, SharedExport>();
+  constructor(private readonly load: (id: string) => Promise<Buffer>, private readonly maxBytes = MAX_BYTES, private readonly maxConcurrent = 2) {}
+
+  async get(id: string): Promise<Buffer> {
+    const signal = requestContext.getStore()?.signal;
+    if (signal?.aborted) throw cancelled();
+    const now = Date.now();
+    for (const [key, entry] of this.cache) if (entry.expires <= now) this.cache.delete(key);
+    const saved = this.cache.get(id);
+    if (saved) {
+      recordSource({ source_url: `https://data.gov.sg/datasets/${id}/view`, fetched_at: new Date(saved.fetched).toISOString(), cache_hit: true, age_seconds: (now - saved.fetched) / 1000 });
+      return saved.buffer;
+    }
+    let shared = this.pending.get(id);
+    if (!shared) {
+      if (this.pending.size >= this.maxConcurrent) throw new ApiError('Too many concurrent dataset exports', undefined, undefined, 'QUEUE_FULL');
+      shared = this.start(id);
+    }
+    return this.subscribe(id, shared, signal);
+  }
+
+  private start(id: string): SharedExport {
+    const controller = new AbortController();
+    const sources: Provenance[] = [];
+    const shared: SharedExport = { controller, sources, subscribers: 0, promise: undefined as unknown as Promise<Buffer> };
+    shared.promise = requestContext.run({ signal: controller.signal, sources }, async () => {
+      try {
+        const buffer = await this.load(id);
+        controller.signal.throwIfAborted();
+        while ([...this.cache.values()].reduce((sum, entry) => sum + entry.buffer.length, 0) + buffer.length > this.maxBytes && this.cache.size) this.cache.delete(this.cache.keys().next().value!);
+        this.cache.set(id, { buffer, expires: Date.now() + 300000, fetched: Date.now() });
+        recordSource({ source_url: `https://data.gov.sg/datasets/${id}/view`, fetched_at: new Date().toISOString(), cache_hit: false, age_seconds: 0 });
+        return buffer;
+      } finally { this.release(id, shared); }
+    });
+    shared.promise.catch(() => undefined);
+    this.pending.set(id, shared);
+    return shared;
+  }
+
+  private release(id: string, shared: SharedExport) { if (this.pending.get(id) === shared) this.pending.delete(id); }
+
+  private async subscribe(id: string, shared: SharedExport, signal?: AbortSignal): Promise<Buffer> {
+    shared.subscribers++;
+    let onAbort: (() => void) | undefined;
+    try {
+      const left = new Promise<never>((_, reject) => { onAbort = () => reject(cancelled()); signal?.addEventListener('abort', onAbort, { once: true }); });
+      return await Promise.race([shared.promise, left]);
+    } finally {
+      if (onAbort) signal?.removeEventListener('abort', onAbort);
+      for (const source of shared.sources) recordSource({ ...source });
+      if (--shared.subscribers === 0) {
+        // Forget it first, so a new caller starts a fresh download instead of joining one being stopped.
+        this.release(id, shared);
+        shared.controller.abort();
+      }
+    }
+  }
 }
+
+async function loadExport(id: string): Promise<Buffer> {
+  await exportDataset(id, 'initiate');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data } = await exportDataset(id, 'poll');
+    if (data.state === 'failed') throw new ApiError('Dataset export failed', undefined, undefined, 'UPSTREAM_ERROR');
+    if (data.state === 'ready') return readTrustedExport(id, data.download_url!);
+    if (attempt < 2) await delay(1500, undefined, { signal: requestContext.getStore()?.signal });
+  }
+  throw new ApiError('Dataset export is still pending; retry later', undefined, 5, 'EXPORT_PENDING');
+}
+const exportPool = new ExportPool(loadExport);
+export const datasetBuffer = (id: string): Promise<Buffer> => exportPool.get(id);

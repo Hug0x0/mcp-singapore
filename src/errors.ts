@@ -1,4 +1,4 @@
-export type ErrorCode = 'INVALID_ARGUMENT'|'AUTH_REQUIRED'|'AUTH_FAILED'|'RATE_LIMITED'|'UPSTREAM_UNAVAILABLE'|'UPSTREAM_ERROR'|'INVALID_RESPONSE'|'NETWORK_TIMEOUT'|'CANCELLED'|'QUEUE_FULL'|'OUTPUT_TOO_LARGE'|'INCOMPLETE_DATA'|'EXPORT_PENDING'|'NOT_FOUND';
+export type ErrorCode = 'INVALID_ARGUMENT'|'AUTH_REQUIRED'|'AUTH_FAILED'|'RATE_LIMITED'|'UPSTREAM_UNAVAILABLE'|'UPSTREAM_ERROR'|'INVALID_RESPONSE'|'NETWORK_TIMEOUT'|'CANCELLED'|'QUEUE_FULL'|'OUTPUT_TOO_LARGE'|'INCOMPLETE_DATA'|'EXPORT_PENDING'|'NOT_FOUND'|'OPERATION_TIMEOUT';
 export class ApiError extends Error {
   constructor(message: string, public readonly status?: number, public readonly retryAfterSeconds?: number, public readonly code: ErrorCode = status===429?'RATE_LIMITED':status===401||status===403?'AUTH_FAILED':status===400?'INVALID_ARGUMENT':status&&status>=500?'UPSTREAM_UNAVAILABLE':'UPSTREAM_ERROR', public readonly provider?: string) { super(message); }
 }
