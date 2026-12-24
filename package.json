@@ -1,6 +1,6 @@
 {
   "name": "@hug0x0/mcp-singapore",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Singapore public data MCP: data.gov.sg catalog, HDB, weather, transport, SingStat, OneMap and World Bank.",
   "type": "module",
   "main": "dist/index.js",
