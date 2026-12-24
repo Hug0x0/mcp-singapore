@@ -1,6 +1,6 @@
 # Follow-up improvement backlog
 
-These 50 English-language issues track proposed follow-up work. They are open backlog items, not completed capabilities. The initial 50 completed issues are recorded in [issue-implementation.md](issue-implementation.md).
+These 50 English-language issues track proposed follow-up work. The remaining open issues were closed as not planned in December 2026; those are ideas, not completed capabilities. Issues #55, #59, #60, #62, #67, and #100 were implemented. The initial 50 completed issues are recorded in [issue-implementation.md](issue-implementation.md).
 
 GitHub shares numbering between issues and pull requests, so issue numbers do not need to be consecutive.
 

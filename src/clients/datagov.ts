@@ -15,10 +15,10 @@ export function datastorePage(result:DatastoreResult,params:Query){const count=r
 export function describeFields(result:DatastoreResult,requested:string[]|undefined,known:{name:string;type?:unknown}[]):DatastoreResult{if(result.fields.every(f=>f.id))return result;const names=requested??[...new Set(result.records.flatMap(r=>Object.keys(r)))];return{...result,fields:names.map(id=>{const type=known.find(f=>f.name===id)?.type;return{id,...(typeof type==='string'?{type}:{})};})};}
 /** The provider silently ignores ordering on columns typed numeric that hold text such as "2026-Q3". */
 export function sortWarning(result:DatastoreResult,sort?:string){if(!sort)return[];const broken=sort.split(',').map(part=>part.trim().replace(/\s+(asc|desc)$/i,'')).filter(name=>result.fields.some(f=>f.id===name&&f.type==='numeric')&&result.records.some(r=>typeof r[name]==='string'&&/[A-Za-z]/.test(r[name] as string)&&/\d/.test(r[name] as string)));return broken.length?[`The provider does not order ${broken.join(', ')} correctly. Sort by "_id desc" to read the last published rows first.`]:[];}
-export async function queryDataset(params:Query){
+export async function queryDataset(params:Query,ttlMs=60000){
   const meta=await metadata(params.dataset_id);if(meta.data.format&&meta.data.format!=='CSV')throw new ApiError('Dataset is not tabular CSV; inspect metadata and use export or the dedicated API tool.',400,undefined,'INVALID_ARGUMENT');
   validateColumns(params,meta.data.fields.map(f=>f.name));
   const target=url('https://data.gov.sg/api/action/datastore_search',{resource_id:params.dataset_id,filters:params.filters,q:params.q,fields:params.fields?.join(','),sort:params.sort,limit:params.limit,offset:params.offset});
-  const body=await http.get<{success:boolean;result:DatastoreResult}>(target,{headers:dataGovHeaders(),ttlMs:60000,rateGroup:'datastore'});
+  const body=await http.get<{success:boolean;result:DatastoreResult}>(target,{headers:dataGovHeaders(),ttlMs,rateGroup:'datastore'});
   return{source_url:target.href,dataset_url:`https://data.gov.sg/datasets/${params.dataset_id}/view`,data:datastorePage(describeFields(body.result,params.fields,meta.data.fields),params),metadata:{source_updated_at:meta.data.lastUpdatedAt,coverage_start:meta.data.coverageStart,coverage_end:meta.data.coverageEnd},warnings:[...meta.warnings,...sortWarning(body.result,params.sort)]};
 }

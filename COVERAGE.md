@@ -1,6 +1,6 @@
 # Coverage
 
-Snapshot: 2026-10-21T15:17:51.033Z. 4664 datasets · 74 publishing agencies · 72 MCP tools. This is metadata coverage; provider records are fetched on demand.
+Snapshot: 2026-10-21T15:17:51.033Z. 4664 datasets · 74 publishing agencies · 73 MCP tools. This is metadata coverage; provider records are fetched on demand.
 
 ## Specialized datasets
 
@@ -110,5 +110,6 @@ Snapshot: 2026-10-21T15:17:51.033Z. 4664 datasets · 74 publishing agencies · 7
 - **`singapore_find_nearby_facilities`** — Find nearby HDB carparks with live availability, hawker centres, preschools, park facilities or sport facilities. Reads a bounded full official export (64 MiB max). Only Point geometries with validated WGS84 coordinates are considered; omitted geometries are counted. No arbitrary download URL input.
 - **`singapore_compare_hdb_prices`** — Compare HDB resale prices across towns over any month interval since January 1990, using entire official CSV exports (64 MiB maximum each). Set group_by to "year" for a price history. Selects the right official files for the interval; long intervals read several and take longer. Does not extrapolate from a Datastore page. Exports may still be processing: retry on EXPORT_PENDING.
 - **`singapore_query_hdb_resale_history`** — Query individual HDB resale transactions from 1990 to 2016, one official file per period. For 2017 onwards use query_hdb_resale; for medians or a price history use compare_hdb_prices. remaining_lease exists only in 2015-2016. Newest rows first by default.
+- **`singapore_plan_relocation`** — Compare Singapore towns for someone moving there, in one call: recent HDB whole-flat rents by town, share of income, straight-line distance and lowest standard MRT fare to a workplace, school counts, typical resident income, household spending and utility tariffs. Uses official data only. Covers HDB flats, not condominiums or room rentals, and does not decide visa, HDB rental or school eligibility.
 
 See [provider contracts](docs/provider-contracts.md), [configuration](docs/configuration.md) and [analysis/geography](docs/analysis-and-geography.md) for scope and limits.
