@@ -1,4 +1,4 @@
-import{setTimeout as delay}from'node:timers/promises';import{http,dataGovHeaders,ApiError,shutdownSignal}from'./http.js';import{requestContext,recordSource}from'./context.js';import{VERSION}from'./version.js';import type{Row}from'./types.js';
+import{setTimeout as delay}from'node:timers/promises';import{http,dataGovHeaders,ApiError,retryDelay,shutdownSignal}from'./http.js';import{requestContext,recordSource}from'./context.js';import{VERSION}from'./version.js';import type{Row}from'./types.js';
 export type ExportState='initiated'|'pending'|'ready'|'failed';
 export function normalizeExport(body:Row,action:'initiate'|'poll'){
  const data=body.data as Row|undefined;if(!data)throw new ApiError('Invalid export envelope',undefined,undefined,'INVALID_RESPONSE');
@@ -19,16 +19,93 @@ export function validateExportUrl(raw:string,id:string):URL{
  if(!valid||path.split('/').some(p=>p==='..'||p==='.'))throw new ApiError('Export URL does not match requested dataset',400,undefined,'INVALID_ARGUMENT');return target;
 }
 const MAX_BYTES=64*1024*1024;const cache=new Map<string,{buffer:Buffer;expires:number;fetched:number}>();const pending=new Map<string,Promise<Buffer>>();
-export async function readTrustedExport(id:string,readyUrl:string,fetcher:typeof fetch=fetch,maxBytes=MAX_BYTES):Promise<Buffer>{
- const target=validateExportUrl(readyUrl,id);const signal=requestContext.getStore()?.signal;const deadline=AbortSignal.any([shutdownSignal,...(signal?[signal]:[]),AbortSignal.timeout(60000)]);
- try{
- const response=await fetcher(target,{headers:{'User-Agent':`mcp-singapore/${VERSION}`},redirect:'error',signal:deadline});
- if(!response.ok){await response.body?.cancel();throw new ApiError(`Export storage returned HTTP ${response.status}`,response.status);}
- if(Number(response.headers.get('content-length'))>maxBytes){await response.body?.cancel();throw new ApiError('Dataset export exceeds the download byte budget',undefined,undefined,'OUTPUT_TOO_LARGE');}
- const reader=response.body?.getReader();if(!reader)throw new ApiError('Empty dataset export',undefined,undefined,'INVALID_RESPONSE');let size=0;const chunks:Uint8Array[]=[];
- for(;;){deadline.throwIfAborted();const p=await reader.read();if(p.done)break;size+=p.value.byteLength;if(size>maxBytes){await reader.cancel();throw new ApiError('Dataset export exceeds the download byte budget',undefined,undefined,'OUTPUT_TOO_LARGE');}chunks.push(p.value);}return Buffer.concat(chunks);
- }catch(error){if(deadline.aborted)throw new ApiError(signal?.aborted||shutdownSignal.aborted?'Export cancelled':'Export deadline exceeded',undefined,undefined,signal?.aborted||shutdownSignal.aborted?'CANCELLED':'NETWORK_TIMEOUT');throw error;}
+const DOWNLOAD_TIMEOUT_MS = 60000;
+const DOWNLOAD_ATTEMPTS = 3;
+const RETRYABLE_STORAGE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export async function readTrustedExport(
+  id: string,
+  readyUrl: string,
+  fetcher: typeof fetch = fetch,
+  maxBytes = MAX_BYTES,
+): Promise<Buffer> {
+  const target = validateExportUrl(readyUrl, id);
+  const caller = requestContext.getStore()?.signal;
+  const endsAt = performance.now() + DOWNLOAD_TIMEOUT_MS;
+  const deadline = AbortSignal.any([
+    shutdownSignal, ...(caller ? [caller] : []), AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+  ]);
+
+  function checkDeadline() {
+    deadline.throwIfAborted();
+    if (performance.now() >= endsAt) {
+      throw new ApiError('Export deadline exceeded', undefined, undefined, 'NETWORK_TIMEOUT');
+    }
+  }
+
+  try {
+    let response: Response;
+    for (let attempt = 1; ; attempt++) {
+      checkDeadline();
+      response = await fetcher(new URL(target.href), {
+        headers: { 'User-Agent': `mcp-singapore/${VERSION}` },
+        redirect: 'error',
+        signal: deadline,
+      });
+      if (response.ok && !deadline.aborted && performance.now() < endsAt) break;
+
+      await response.body?.cancel().catch(() => undefined);
+      checkDeadline();
+      const message = `Export storage returned HTTP ${response.status}`;
+      if (!RETRYABLE_STORAGE_STATUSES.has(response.status)) {
+        throw new ApiError(message, response.status);
+      }
+      const header = response.headers.get('retry-after');
+      const retryAfter = header === null ? undefined : retryDelay(header);
+      const waitMs = retryAfter === undefined ? 400 * attempt : retryAfter * 1000;
+      if (attempt >= DOWNLOAD_ATTEMPTS || waitMs >= endsAt - performance.now()) {
+        throw new ApiError(message, response.status, retryAfter);
+      }
+      await delay(waitMs, undefined, { signal: deadline });
+    }
+
+    if (Number(response.headers.get('content-length')) > maxBytes) {
+      await response.body?.cancel().catch(() => undefined);
+      throw new ApiError('Dataset export exceeds the download byte budget', undefined, undefined, 'OUTPUT_TOO_LARGE');
+    }
+    const reader = response.body?.getReader();
+    if (!reader) throw new ApiError('Empty dataset export', undefined, undefined, 'INVALID_RESPONSE');
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    try {
+      for (;;) {
+        checkDeadline();
+        const part = await reader.read();
+        checkDeadline();
+        if (part.done) break;
+        size += part.value.byteLength;
+        if (size > maxBytes) {
+          throw new ApiError('Dataset export exceeds the download byte budget', undefined, undefined, 'OUTPUT_TOO_LARGE');
+        }
+        chunks.push(part.value);
+      }
+      return Buffer.concat(chunks);
+    } catch (error) {
+      await reader.cancel().catch(() => undefined);
+      throw error;
+    } finally {
+      reader.releaseLock();
+    }
+  } catch (error) {
+    if (deadline.aborted) {
+      const cancelled = caller?.aborted || shutdownSignal.aborted;
+      throw new ApiError(cancelled ? 'Export cancelled' : 'Export deadline exceeded',
+        undefined, undefined, cancelled ? 'CANCELLED' : 'NETWORK_TIMEOUT');
+    }
+    throw error;
+  }
 }
+
 export async function datasetBuffer(id:string):Promise<Buffer>{
  const now=Date.now();for(const[k,c]of cache)if(c.expires<=now)cache.delete(k);const saved=cache.get(id);
  if(saved){recordSource({source_url:`https://data.gov.sg/datasets/${id}/view`,fetched_at:new Date(saved.fetched).toISOString(),cache_hit:true,age_seconds:(now-saved.fetched)/1000});return saved.buffer;}
