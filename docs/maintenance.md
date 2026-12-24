@@ -8,7 +8,7 @@ Catalog refresh and provider verification workflows are manual. Catalog refresh 
 
 After compiling, `npm run docs:generate` generates the README summary, COVERAGE.md, and data/tool-manifest.json from the actual MCP registrations. It also regenerates the dataset reference library in docs/datasets/. `npm run docs:check` rejects generated-file drift. Repository documentation, generated text, examples, issue templates, and maintainer-authored issue content use English.
 
-Verification reports distinguish pass, fail, skipped, and pending. A pending export does not prove a completed export cycle. Reports retain non-sensitive test arguments; credentials are never tool arguments.
+Verification reports distinguish pass, fail, skipped, and pending. The report is written with status `running` before setup, then replaced by `passed`, `failed`, or `skipped` (no check could run); a startup failure is recorded in `setup_error`. The workflow writes its report outside the repository, so the committed `docs/live-verification.json` is never uploaded as the result of a run. A pending export does not prove a completed export cycle. Reports retain non-sensitive test arguments; credentials are never tool arguments.
 
 ## Dataset reference library
 

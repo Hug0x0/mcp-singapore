@@ -10,6 +10,7 @@ Configuration is read at startup. Invalid values are rejected without printing t
 | MCP_SG_CACHE_ENTRIES | 128 | Maximum cache entry count |
 | MCP_SG_CACHE_TTL_SECONDS | unset | Override tool-specific TTLs; 0 disables caching |
 | MCP_SG_TIMEOUT_MS | 30000 | Total HTTP deadline including rate waits and retries |
+| MCP_SG_OPERATION_TIMEOUT_MS | 120000 | Total deadline for one tool call, across every request, wait, export poll and CSV parse (10 to 600000) |
 | MCP_SG_QUEUE_LIMIT | 50 | Maximum concurrent rate-limit waits |
 | MCP_SG_QUEUE_WAIT_MS | 20000 | Maximum wait before QUEUE_FULL |
 | DATA_GOV_SG_TIER | public | public/dev/prod; dev and prod require a data.gov.sg key |
@@ -21,6 +22,8 @@ Successful results expose `ok`, `served_at`, `data`, and `sources`. Each HTTP so
 
 `structuredContent` and JSON text represent the same result. Errors include `ok:false`, `error_code`, a message, and optional provider, HTTP status, and retry delay. Argument validation performed by the SDK may use its standard MCP error format.
 
-Error codes: INVALID_ARGUMENT, AUTH_REQUIRED, AUTH_FAILED, RATE_LIMITED, UPSTREAM_UNAVAILABLE, UPSTREAM_ERROR, INVALID_RESPONSE, NETWORK_TIMEOUT, CANCELLED, QUEUE_FULL, OUTPUT_TOO_LARGE, INCOMPLETE_DATA, EXPORT_PENDING, NOT_FOUND.
+Error codes: INVALID_ARGUMENT, AUTH_REQUIRED, AUTH_FAILED, RATE_LIMITED, UPSTREAM_UNAVAILABLE, UPSTREAM_ERROR, INVALID_RESPONSE, NETWORK_TIMEOUT, CANCELLED, QUEUE_FULL, OUTPUT_TOO_LARGE, INCOMPLETE_DATA, EXPORT_PENDING, NOT_FOUND, OPERATION_TIMEOUT.
+
+OPERATION_TIMEOUT means the whole tool call ran out of time and no partial result is returned. NETWORK_TIMEOUT concerns a single request, and CANCELLED means the client stopped the call. Many MCP clients also apply their own, often shorter, timeout.
 
 For oversized output, reduce limits or projections, add filters, or use an export. Caches are bounded by response bytes and entry count and are purged after expiration. Diagnostics never include credential values or sensitive headers.

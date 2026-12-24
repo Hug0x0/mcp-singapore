@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.3.1
+
+- Apply one deadline to a whole tool call, including every request, wait, export poll, and CSV parse. It defaults to 120 seconds, can be set with `MCP_SG_OPERATION_TIMEOUT_MS`, and returns the new `OPERATION_TIMEOUT` error without partial results (#55).
+- Keep a shared export running when one of its callers cancels, and stop it when none remain (#59).
+- Reject CSV exports with blank, duplicate, or missing required headers (#62).
+- Prevent an old success report from standing for a verification run that failed to start (#100).
+
 ## 0.3.0
 
 - Replace ended sources with current ones for hotel statistics, waste and recycling, hawker centres, and private property prices by locality. **The fields returned by the hotel, recycling, and hawker centre tools have changed.**

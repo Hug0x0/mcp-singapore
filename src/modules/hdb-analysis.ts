@@ -21,6 +21,8 @@ export const hdbSources = [
 ] as const;
 export function planHdbSources(from: string, to: string) { return hdbSources.filter(source => source.from <= to && source.to >= from); }
 
+const hdbColumns = ['month', 'town', 'flat_type', 'floor_area_sqm', 'resale_price'] as const;
+
 // Older files write "MULTI GENERATION", newer ones "MULTI-GENERATION".
 const flatType = (value: unknown) => String(value).toUpperCase().replace(/-/g, ' ').trim();
 
@@ -72,7 +74,7 @@ export function registerHdbAnalysis(server: McpServer) {
         const meta = await metadata(source.dataset_id);
         sources.push({ dataset_id: source.dataset_id, dataset_url: `https://data.gov.sg/datasets/${source.dataset_id}/view`, date_basis: source.date_basis, source_updated_at: meta.data.lastUpdatedAt, coverage_start: meta.data.coverageStart, coverage_end: meta.data.coverageEnd });
         if (source.to === '9999-12') for (const warning of meta.warnings) warnings.add(warning);
-        for await (const row of csvRows(await current)) if (String(row.month) >= source.from && String(row.month) <= source.to) yield row;
+        for await (const row of csvRows(await current, hdbColumns)) if (String(row.month) >= source.from && String(row.month) <= source.to) yield row;
       }
     }
     const data = await analyseHdb(rows(), filters);
