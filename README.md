@@ -3,7 +3,7 @@
 A TypeScript MCP server for Singapore public data: specialized tools, catalog discovery, official statistics, real-time feeds, and controlled dataset exports. Uses the `stdio` transport and requires Node.js 22.12 or later.
 
 <!-- coverage-summary:start -->
-**64 tools · 22 specialized datasets · 4664 datasets · 74 agencies.** Snapshot: 2026-10-21.
+**72 tools · 29 specialized datasets · 4664 datasets · 74 agencies.** Snapshot: 2026-10-21.
 <!-- coverage-summary:end -->
 
 The bundled index contains dataset metadata, not a copy of every observation. Records are retrieved on demand. Coverage dates, update frequency, formats, and definitions vary by provider. See [COVERAGE.md](COVERAGE.md) for the generated inventory.
@@ -12,25 +12,25 @@ The bundled index contains dataset metadata, not a copy of every observation. Re
 
 | Domain | Available data |
 |---|---|
-| Housing | HDB resale transactions since 2017, rentals, median rents, private property indices, HDB population |
+| Housing | HDB resale transactions since 1990, rentals, median rents, private property price and rental indices, private sales volumes, HDB population |
 | Business | UEN/ACRA entity registry and detailed alphabetical ACRA partitions |
 | Education | School directory, preschool locations, catalog and SingStat education statistics |
 | Food | Hawker centres and closure dates |
 | Health | Infectious disease bulletins and healthcare schemes |
 | Culture and sports | Museum attendance and sports facilities |
 | Tourism | Visitor arrivals and hotel statistics |
-| Environment | Recycling, greenhouse gas emissions, annual air quality |
+| Environment | Waste and recycling, electricity tariffs, greenhouse gas emissions, annual air quality |
 | Weather | Temperature, rain, humidity, wind, 2-hour/24-hour/four-day forecasts, PSI, PM2.5, UV |
-| Transport | Available taxis, parking spaces, traffic cameras; authenticated LTA bus and traffic feeds |
+| Transport | COE bidding results, available taxis, parking spaces, traffic cameras; authenticated LTA bus and traffic feeds |
 | Geography | OneMap geocoding, geographic exports, nearby facilities, SVY21/WGS84 conversion |
-| Economy and society | Unemployment, government spending, SingStat tables |
+| Economy and society | Consumer prices, job vacancies by industry, unemployment, government spending, SingStat tables |
 | International comparisons | World Bank indicators for Singapore and up to five comparison countries |
 
 The full catalog also covers census data, incomes, trade, energy, CPF, infrastructure, urban planning, and other topics. Historical observations are not presented as current measurements.
 
 ## Dataset reference library
 
-Browse [288 dataset guides across 74 agencies](docs/datasets/README.md) for publisher descriptions, snapshot coverage, source links, and schema-validated MCP request examples. The selection includes all 22 specialized datasets. Guides describe discovery and access; live data availability must be checked with the provider.
+Browse [303 dataset guides across 74 agencies](docs/datasets/README.md) for publisher descriptions, snapshot coverage, source links, and schema-validated MCP request examples. The selection includes all 29 specialized datasets. Guides describe discovery and access; live data availability must be checked with the provider.
 
 ## Install from source
 

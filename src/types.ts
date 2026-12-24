@@ -5,7 +5,7 @@ export interface Dataset {
 }
 export interface CatalogSnapshot { retrieved_at: string; source: string; pages: number; datasets: Dataset[] }
 export interface DatastoreResult {
-  resource_id: string; fields: { id: string; type: string }[]; records: Row[];
+  resource_id: string; fields: { id?: string; type?: string }[]; records: Row[];
   total: number; limit: number; _links?: { next?: string; start?: string };
 }
 export interface SingStatRow { seriesNo: string; rowText: string; uoM: string; footnote?: string; columns: { key: string; value: string }[] }

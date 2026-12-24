@@ -6,7 +6,8 @@ export function periodKey(value:string):number|null{
   if((m=t.match(/^(\d{4})[ -]?q([1-4])$/)))return Number(m[1])*12+(Number(m[2])-1)*3;
   if((m=t.match(/^q([1-4])[ -]?(\d{4})$/)))return Number(m[2])*12+(Number(m[1])-1)*3;
   if((m=t.match(/^(\d{4})[- ](0[1-9]|1[0-2])$/)))return Number(m[1])*12+Number(m[2])-1;
-  if((m=t.match(/^(\d{4})\s+([a-z]{3})$/))&&months.includes(m[2]))return Number(m[1])*12+months.indexOf(m[2]);
+  if((m=t.match(/^(\d{4})([1-4])q$/)))return Number(m[1])*12+(Number(m[2])-1)*3;
+  if((m=t.match(/^(\d{4})\s*([a-z]{3})$/))&&months.includes(m[2]))return Number(m[1])*12+months.indexOf(m[2]);
   if((m=t.match(/^([a-z]{3})\s+(\d{4})$/))&&months.includes(m[1]))return Number(m[2])*12+months.indexOf(m[1]);
   return null;
 }

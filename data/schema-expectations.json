@@ -73,15 +73,6 @@
     "mothertongue2_code",
     "mothertongue3_code"
   ],
-  "d_68a42f09f350881996d83f9cd73ab02f": [
-    "name_of_centre",
-    "location_of_centre",
-    "type_of_centre",
-    "owner",
-    "no_of_stalls",
-    "no_of_cooked_food_stalls",
-    "no_of_mkt_produce_stalls"
-  ],
   "d_bda4baa634dd1cc7a6c7cad5f19e2d68": [
     "serial_no",
     "name",
@@ -137,17 +128,6 @@
     "year",
     "museum",
     "visitorship"
-  ],
-  "d_1db0bd2ffd95ac09c66db600e60d3400": [
-    "period",
-    "max",
-    "paid",
-    "available",
-    "occupied",
-    "aor",
-    "rm_revenue",
-    "arr",
-    "revpar"
   ],
   "d_7e7b2ee60c6ffc962f80fef129cf306e": [
     "DataSeries",
@@ -369,11 +349,6 @@
     "2008Feb",
     "2008Jan"
   ],
-  "d_9740df787da2b59a0b5bd76a6c33453d": [
-    "year",
-    "waste_type",
-    "recycling_rate"
-  ],
   "d_b733fb074ed97f4d322525467b0fa457": [
     "DataSeries",
     "2025",
@@ -481,96 +456,6 @@
     "1961",
     "1960"
   ],
-  "d_65f5bf43d377db3939d93eb6f744d950": [
-    "DataSeries",
-    "20253Q",
-    "20252Q",
-    "20251Q",
-    "20244Q",
-    "20243Q",
-    "20242Q",
-    "20241Q",
-    "20234Q",
-    "20233Q",
-    "20232Q",
-    "20231Q",
-    "20224Q",
-    "20223Q",
-    "20222Q",
-    "20221Q",
-    "20214Q",
-    "20213Q",
-    "20212Q",
-    "20211Q",
-    "20204Q",
-    "20203Q",
-    "20202Q",
-    "20201Q",
-    "20194Q",
-    "20193Q",
-    "20192Q",
-    "20191Q",
-    "20184Q",
-    "20183Q",
-    "20182Q",
-    "20181Q",
-    "20174Q",
-    "20173Q",
-    "20172Q",
-    "20171Q",
-    "20164Q",
-    "20163Q",
-    "20162Q",
-    "20161Q",
-    "20154Q",
-    "20153Q",
-    "20152Q",
-    "20151Q",
-    "20144Q",
-    "20143Q",
-    "20142Q",
-    "20141Q",
-    "20134Q",
-    "20133Q",
-    "20132Q",
-    "20131Q",
-    "20124Q",
-    "20123Q",
-    "20122Q",
-    "20121Q",
-    "20114Q",
-    "20113Q",
-    "20112Q",
-    "20111Q",
-    "20104Q",
-    "20103Q",
-    "20102Q",
-    "20101Q",
-    "20094Q",
-    "20093Q",
-    "20092Q",
-    "20091Q",
-    "20084Q",
-    "20083Q",
-    "20082Q",
-    "20081Q",
-    "20074Q",
-    "20073Q",
-    "20072Q",
-    "20071Q",
-    "20064Q",
-    "20063Q",
-    "20062Q",
-    "20061Q",
-    "20054Q",
-    "20053Q",
-    "20052Q",
-    "20051Q",
-    "20044Q",
-    "20043Q",
-    "20042Q",
-    "20041Q"
-  ],
   "d_586ee0cbc5c79ff8167a46132a405239": [
     "schemes_and_subsidies",
     "type"
@@ -616,5 +501,52 @@
     "shs_year",
     "town_estate",
     "number"
+  ],
+  "d_4a086da0a5553be1d89383cd90d07ecd": [],
+  "d_8e62605f0c1c948702b6ea0fe45242d3": [
+    "DataSeries"
+  ],
+  "d_daf568968ab40dc81e7b08887a83c8fa": [
+    "DataSeries"
+  ],
+  "d_cac92aec5effc2d67f529615617c235a": [
+    "DataSeries"
+  ],
+  "d_97f8a2e995022d311c6c68cfda6d034c": [
+    "quarter",
+    "property_type",
+    "index"
+  ],
+  "d_8e4c50283fb7052a391dfb746a05c853": [
+    "quarter",
+    "property_type",
+    "locality",
+    "index"
+  ],
+  "d_7c69c943d5f0d89d6a9a773d2b51f337": [
+    "quarter",
+    "type_of_sale",
+    "sale_status",
+    "units"
+  ],
+  "d_69b3380ad7e51aff3a7dcc84eba52b8a": [
+    "month",
+    "bidding_no",
+    "vehicle_class",
+    "quota",
+    "bids_success",
+    "bids_received",
+    "premium"
+  ],
+  "d_bdaff844e3ef89d39fceb962ff8f0791": [
+    "DataSeries"
+  ],
+  "d_3f17bbf67d31d4d402caa8755eb74afc": [
+    "quarter",
+    "industry",
+    "job_vacancy"
+  ],
+  "d_61eac3cdb086814af485dcc682b75ae9": [
+    "DataSeries"
   ]
 }
