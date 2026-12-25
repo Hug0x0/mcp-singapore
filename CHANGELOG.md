@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.2 - 2026-12-25
+
+- Releases are now published automatically from GitHub, with a signed proof of origin.
+
 ## 0.4.1
 
 - Add the metadata needed to list the server in the official MCP Registry: `mcpName` and `server.json`.
